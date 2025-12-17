@@ -1,0 +1,299 @@
+/* ===== Color Variables ===== */
+:root {
+  --bg-color: #F9FAFB;
+  --text-color: #1F2933;
+  --nav-color: #111827;
+
+  /* Accent Colors */
+  --mint: #97CFC8;
+  --teal-dark: #0F766E;
+
+  --pink: #FBCFE8;
+  --sky: #E0F2FE;
+}
+
+/* ===== Reset ===== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ===== Global ===== */
+body {
+  font-family: Arial, sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  line-height: 1.6;
+}
+
+/* ===== Header / Navbar ===== */
+header {
+  background-color: var(--nav-color);
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 20px;
+}
+
+.logo {
+  font-size: 1.3rem;
+  font-weight: bold;
+  color: white;
+}
+
+/* ===== Navigation ===== */
+.nav-links {
+  display: flex;
+  list-style: none;
+}
+
+.nav-links li a {
+  color: white;
+  text-decoration: none;
+  margin-left: 20px;
+  position: relative;
+}
+
+.nav-links li a:hover {
+  color: var(--mint);
+}
+
+/* underline teal dark */
+.nav-links li a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: 0;
+  height: 2px;
+  background-color: var(--teal-dark);
+  transition: width 0.3s ease;
+}
+
+.nav-links li a:hover::after {
+  width: 100%;
+}
+
+/* ===== Main ===== */
+main {
+  min-height: 70vh;
+  background-color: var(--sky);
+}
+
+/* ===== Hero Section ===== */
+.hero {
+  padding: 90px 20px;
+  background-color: var(--sky);
+  transition: background-color 0.6s ease;
+}
+
+.hero.scrolled {
+  background-color: #F3F4F6;
+}
+
+
+.hero h1 {
+  font-size: 2.6rem;
+  margin-bottom: 15px;
+}
+
+.hero span {
+  color: var(--teal-dark);
+}
+
+.hero p {
+  max-width: 600px;
+  margin-bottom: 30px;
+}
+
+/* ===== Buttons ===== */
+button {
+  background-color: var(--mint);
+  color: var(--text-color);
+  border: none;
+  padding: 12px 22px;
+  border-radius: 10px;
+  cursor: pointer;
+  margin-right: 10px;
+}
+
+button:hover {
+  opacity: 0.9;
+}
+
+.button-pink {
+  background-color: var(--pink);
+}
+
+/* ===== Forms ===== */
+input,
+textarea {
+  width: 100%;
+  max-width: 400px;
+  padding: 10px;
+  margin-bottom: 12px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+}
+
+input:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--teal-dark);
+}
+
+/* ===== Footer ===== */
+footer {
+  text-align: center;
+  padding: 15px;
+  background-color: #F3F4F6;
+  font-size: 0.9rem;
+}
+
+/* ===== Hamburger ===== */
+.hamburger {
+  display: none;
+  font-size: 24px;
+  background: none;
+  border: none;
+  color: white;
+  cursor: pointer;
+}
+
+/* ===== Responsive (Mobile) ===== */
+@media (max-width: 768px) {
+
+  .hamburger {
+    display: block;
+  }
+
+  .nav-links {
+    position: absolute;
+    top: 65px;
+    right: 0;
+    background-color: var(--nav-color);
+    flex-direction: column;
+    width: 100%;
+    display: none;
+  }
+
+  .nav-links li {
+    text-align: center;
+    padding: 15px 0;
+  }
+
+  .nav-links.show {
+    display: flex;
+  }
+}
+
+/* ===== Projects Section ===== */
+.projects {
+  padding: 60px 20px;
+}
+
+.projects h1 {
+  margin-bottom: 30px;
+  text-align: center;
+}
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 25px;
+  max-width: 1000px;
+  margin: auto;
+}
+
+/* ===== Skills Section ===== */
+.skills {
+  padding: 60px 20px;
+}
+
+.skills h1 {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 25px;
+  max-width: 1000px;
+  margin: auto;
+}
+
+/* ===== Skill Card ===== */
+.skill-card {
+  background-color: white;
+  padding: 30px 20px;
+  border-radius: 18px;
+  text-align: center;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.skill-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 14px 30px rgba(0,0,0,0.12);
+}
+
+.skill-icon {
+  font-size: 2rem;
+  display: block;
+  margin-bottom: 15px;
+}
+
+.skill-card h3 {
+  margin-bottom: 10px;
+  color: var(--teal-dark);
+}
+
+.skill-card p {
+  font-size: 0.95rem;
+  color: #4B5563;
+}
+
+
+/* ===== Project Card ===== */
+.card {
+  background-color: white;
+  padding: 25px;
+  border-radius: 16px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 14px 30px rgba(0,0,0,0.12);
+}
+
+.card h3 {
+  margin-bottom: 10px;
+  color: var(--teal-dark);
+}
+
+.card p {
+  margin-bottom: 15px;
+  font-size: 0.95rem;
+}
+
+.tech-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tech {
+  background-color: var(--mint);
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+}
+
+

@@ -1,0 +1,27 @@
+[
+  {
+    "title": "Student Information System (SIS)",
+    "description": "A software system designed to manage student records, courses, grades, and academic data in an organized and secure way.",
+    "technologies": ["System Analysis", "Data Management", "Software Design"]
+  },
+  {
+    "title": "Smart Attendance Management",
+    "description": "A digital attendance tracking system that simplifies attendance recording and reporting for educational institutions.",
+    "technologies": ["Information Systems", "Process Automation", "Data Tracking"]
+  },
+  {
+    "title": "Task & Workflow Management Tool",
+    "description": "A productivity-focused software tool that helps teams plan tasks, manage workflows, and monitor progress efficiently.",
+    "technologies": ["Software Engineering", "System Modeling", "Problem Solving"]
+  },
+  {
+    "title": "University Resource Planning System",
+    "description": "A conceptual ERP-like system for managing university resources such as classrooms, staff schedules, and academic activities.",
+    "technologies": ["ERP Concepts", "Information Systems", "System Integration"]
+  },
+  {
+    "title": "Personal Portfolio Application",
+    "description": "A single-page application designed to showcase projects, skills, and academic background using modern web technologies.",
+    "technologies": ["SPA Architecture", "JavaScript", "JSON"]
+  }
+]
