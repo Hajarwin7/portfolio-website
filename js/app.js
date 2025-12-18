@@ -9,6 +9,7 @@ const content = document.getElementById("content");
 /* ===== Navigation links ===== */
 const links = document.querySelectorAll(".nav-links a");
 
+
 /* ===== Pages content (SPA) ===== */
 const pages = {
   home: `
@@ -200,3 +201,11 @@ document.addEventListener("submit", event => {
       "Your message has been sent successfully!";
   }
 });
+
+/* ===== Theme Toggle ===== */
+const themeToggle = document.getElementById("themeToggle");
+
+themeToggle.addEventListener("click", () => {
+  document.body.classList.toggle("dark");
+});
+

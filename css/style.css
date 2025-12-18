@@ -209,55 +209,6 @@ footer {
   margin: auto;
 }
 
-/* ===== Skills Section ===== */
-.skills {
-  padding: 60px 20px;
-}
-
-.skills h1 {
-  text-align: center;
-  margin-bottom: 40px;
-}
-
-.skills-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 25px;
-  max-width: 1000px;
-  margin: auto;
-}
-
-/* ===== Skill Card ===== */
-.skill-card {
-  background-color: white;
-  padding: 30px 20px;
-  border-radius: 18px;
-  text-align: center;
-  box-shadow: 0 8px 20px rgba(0,0,0,0.06);
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
-
-.skill-card:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 14px 30px rgba(0,0,0,0.12);
-}
-
-.skill-icon {
-  font-size: 2rem;
-  display: block;
-  margin-bottom: 15px;
-}
-
-.skill-card h3 {
-  margin-bottom: 10px;
-  color: var(--teal-dark);
-}
-
-.skill-card p {
-  font-size: 0.95rem;
-  color: #4B5563;
-}
-
 
 /* ===== Project Card ===== */
 .card {
@@ -294,6 +245,67 @@ footer {
   padding: 5px 12px;
   border-radius: 20px;
   font-size: 0.8rem;
+}
+
+
+/* ================================
+   Light / Dark Mode
+================================ */
+
+/* Dark variables */
+body.dark {
+  --bg-color: #020617;
+  --text-color: #e5e7eb;
+  --nav-color: #020617;
+  --sky: #020617;
+  --card-bg: #020617;
+  --mint: #5eead4;
+}
+
+/* Smooth transition */
+body,
+.hero,
+main,
+.card,
+.projects,
+footer {
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* ===== Theme Toggle Button ===== */
+.theme-toggle {
+  position: relative;
+  width: 64px;
+  height: 30px;
+  background-color: white;
+  border: 2px solid var(--teal-dark);
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 6px;
+  cursor: pointer;
+}
+
+.theme-toggle .icon {
+  font-size: 14px;
+  z-index: 2;
+}
+
+.toggle-circle {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 22px;
+  height: 22px;
+  background-color: var(--teal-dark);
+  border-radius: 50%;
+  transition: transform 0.3s ease;
+  z-index: 1;
+}
+
+body.dark .toggle-circle {
+  transform: translateX(32px);
 }
 
 
