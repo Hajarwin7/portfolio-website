@@ -1,27 +1,79 @@
 [
   {
     "title": "Student Information System (SIS)",
-    "description": "A software system designed to manage student records, courses, grades, and academic data in an organized and secure way.",
+    "description": "A software system designed to manage student records, courses, grades, and academic data securely.",
+    "fullDescription": "A complete Student Information System designed to support universities in managing students, courses, grades, academic history, attendance, and staff information through a structured and secure platform.",
+    "features": [
+      "Secure student record storage",
+      "Course enrollment and grade tracking",
+      "User roles: Admin, Teacher, Student",
+      "Clear and structured system design"
+    ],
     "technologies": ["System Analysis", "Data Management", "Software Design"]
   },
+
   {
-    "title": "Smart Attendance Management",
-    "description": "A digital attendance tracking system that simplifies attendance recording and reporting for educational institutions.",
-    "technologies": ["Information Systems", "Process Automation", "Data Tracking"]
+    "title": "AI-Based Student Performance Analytics",
+    "description": "An AI-powered platform that analyzes student data and predicts academic performance.",
+    "fullDescription": "A smart platform that uses data analytics and artificial intelligence concepts to monitor and analyze student performance, identify weak areas, and provide insights to improve learning outcomes.",
+    "features": [
+      "AI-powered performance prediction",
+      "Visual analytics and reporting",
+      "Supports decision-making for educators",
+      "Data-driven learning improvement"
+    ],
+    "technologies": ["AI Concept", "Data Analytics", "Information Systems"]
   },
+
   {
-    "title": "Task & Workflow Management Tool",
-    "description": "A productivity-focused software tool that helps teams plan tasks, manage workflows, and monitor progress efficiently.",
-    "technologies": ["Software Engineering", "System Modeling", "Problem Solving"]
+    "title": "Castle Defense Game",
+    "description": "A tower-defense style game developed using C# with strong Object-Oriented Programming principles.",
+    "fullDescription": "A fun castle defense game built using C# focusing on core Object-Oriented Programming concepts such as inheritance, polymorphism, abstraction, and encapsulation while applying real game logic.",
+    "features": [
+      "Multiple tower types and upgrades",
+      "Enemy wave system",
+      "OOP design principles applied",
+      "Game logic and scoring system"
+    ],
+    "technologies": ["C#", ".NET", "OOP", "Game Logic"]
   },
+
   {
     "title": "University Resource Planning System",
-    "description": "A conceptual ERP-like system for managing university resources such as classrooms, staff schedules, and academic activities.",
-    "technologies": ["ERP Concepts", "Information Systems", "System Integration"]
+    "description": "An ERP-style system concept for managing university resources efficiently.",
+    "fullDescription": "A conceptual ERP system designed for universities to manage rooms, schedules, academic workflows, staff organization, and overall institutional resources in a structured and integrated way.",
+    "features": [
+      "Centralized university management",
+      "Resource scheduling",
+      "Workflow optimization",
+      "System integration concept"
+    ],
+    "technologies": ["ERP Concepts", "System Integration", "Information Systems"]
   },
+
   {
     "title": "Personal Portfolio Application",
-    "description": "A single-page application designed to showcase projects, skills, and academic background using modern web technologies.",
-    "technologies": ["SPA Architecture", "JavaScript", "JSON"]
+    "description": "A modern single-page portfolio application showcasing academic and technical achievements.",
+    "fullDescription": "A Single Page Application designed to present projects, skills, biography, and achievements in a clean and professional design with language switching and dark/light theme support.",
+    "features": [
+      "Single Page Application (SPA)",
+      "Language switching support",
+      "Theme toggle (Light/Dark)",
+      "Projects and Skills presentation"
+    ],
+    "technologies": ["SPA Architecture", "JavaScript", "JSON", "HTML", "CSS"]
+  },
+
+  {
+    "title": "Smart Healthcare Monitoring System",
+    "description": "A conceptual health monitoring platform for tracking patients’ health data digitally.",
+    "fullDescription": "A smart healthcare monitoring concept system that helps monitor patient vitals, detect risks early, support doctors with insights, and improve healthcare quality using digital solutions.",
+    "features": [
+      "Patient health data tracking",
+      "Risk detection concept",
+      "Digital medical records",
+      "Decision support ideas"
+    ],
+    "technologies": ["Health Informatics", "System Analysis", "Smart Systems"]
   }
 ]

@@ -31,8 +31,44 @@ const translations = {
     about_p2:
       "I enjoy learning new technologies, improving my problem-solving skills, and turning ideas into functional digital solutions.",
     about_p3:
-      "I am highly motivated, detail-oriented, and always eager to explore modern tools and best practices in software development."
-  },
+      "I am highly motivated, detail-oriented, and always eager to explore modern tools and best practices in software development.",
+
+          // ===== Projects =====
+    projects_title: "My Projects",
+
+    // ===== Skills =====
+    skills_title: "My Skills",
+    skills_prog_title: "Programming Skills",
+    skills_prof_title: "Professional & Personal Skills",
+
+    skill_csharp_title: "C# / .NET",
+    skill_csharp_desc: "Object Oriented Programming, Windows Forms, OOP principles.",
+
+    skill_web_title: "Web Development",
+    skill_web_desc: "HTML, CSS, JavaScript, Responsive Design.",
+
+    skill_linux_title: "Linux & Shell",
+    skill_linux_desc: "Shell scripting, automation, and system tasks.",
+
+    skill_problem_title: "Problem Solving",
+    skill_problem_desc: "Strong analytical thinking and structured problem-solving.",
+
+    skill_info_title: "Information Systems",
+    skill_info_desc: "System thinking, data awareness, and process understanding.",
+
+    skill_learn_title: "Motivation & Learning",
+    skill_learn_desc: "Curiosity, continuous learning, and passion to improve.",
+
+    // ===== Contact =====
+    contact_title: "Contact Me",
+    contact_name: "Name",
+    contact_email: "Email",
+    contact_message: "Message",
+    contact_send: "Send",
+    contact_success: "Your message has been sent successfully!"
+
+  
+    },
 
   tr: {
     nav_home: "Ana Sayfa",
@@ -53,7 +89,42 @@ const translations = {
     about_p2:
       "Yeni teknolojiler öğrenmeyi, problem çözme becerilerimi geliştirmeyi ve fikirleri dijital çözümlere dönüştürmeyi seviyorum.",
     about_p3:
-      "Motivasyonu yüksek, detaylara önem veren ve yazılım geliştirmede modern araçları keşfetmeye hevesliyim."
+      "Motivasyonu yüksek, detaylara önem veren ve yazılım geliştirmede modern araçları keşfetmeye hevesliyim.",
+
+          // ===== Projects =====
+    projects_title: "Projelerim",
+
+    // ===== Skills =====
+    skills_title: "Yeteneklerim",
+    skills_prog_title: "Programlama Yetenekleri",
+    skills_prof_title: "Profesyonel ve Kişisel Yetenekler",
+
+    skill_csharp_title: "C# / .NET",
+    skill_csharp_desc: "Nesne yönelimli programlama, Windows Forms, OOP prensipleri.",
+
+    skill_web_title: "Web Geliştirme",
+    skill_web_desc: "HTML, CSS, JavaScript, Responsive Tasarım.",
+
+    skill_linux_title: "Linux & Shell",
+    skill_linux_desc: "Shell script yazımı, otomasyon ve sistem görevleri.",
+
+    skill_problem_title: "Problem Çözme",
+    skill_problem_desc: "Güçlü analitik düşünme ve yapılandırılmış problem çözme.",
+
+    skill_info_title: "Bilgi Sistemleri",
+    skill_info_desc: "Sistem düşüncesi, veri farkındalığı ve süreç anlayışı.",
+
+    skill_learn_title: "Motivasyon & Öğrenme",
+    skill_learn_desc: "Merak, sürekli öğrenme ve gelişme isteği.",
+
+    // ===== Contact =====
+    contact_title: "İletişim",
+    contact_name: "İsim",
+    contact_email: "E-posta",
+    contact_message: "Mesaj",
+    contact_send: "Gönder",
+    contact_success: "Mesajınız başarıyla gönderildi!"
+
   }
 };
 
@@ -67,8 +138,8 @@ function translatePage() {
 
 /* ====================== PAGES ====================== */
 const pages = {
-  home: `
-  <section class="hero">
+ home: `
+  <section class="hero" id="home">
     <h1>
       <span data-i18n="home_title"></span>
       <span> Hajar</span>
@@ -81,88 +152,113 @@ const pages = {
     <button class="button-pink" onclick="location.hash='contact'"
       data-i18n="home_contact_btn"></button>
   </section>
-  `,
+`,
+
 
   about: `
-  <section class="about">
+  <section class="about" id="about">
     <h1 data-i18n="about_title"></h1>
-    <p data-i18n="about_p1"></p>
-    <p data-i18n="about_p2"></p>
-    <p data-i18n="about_p3"></p>
-  </section>
-  `,
 
-  projects: `
-    <section class="projects">
-      <h1>My Projects</h1>
-      <div class="projects-grid" id="projectsGrid"></div>
-    </section>
-  `,
+    <div class="about-main">
+      <p data-i18n="about_p1"></p>
+      <p data-i18n="about_p2"></p>
+      <p data-i18n="about_p3"></p>
+    </div>
+
+    <div class="about-grid">
+      <div class="about-card">
+        <h3>Education</h3>
+        <p>Sakarya University – Information Systems Engineering student.</p>
+      </div>
+
+      <div class="about-card">
+        <h3>Interests</h3>
+        <p>Web development, user-friendly interfaces, and problem solving.</p>
+      </div>
+
+      <div class="about-card">
+        <h3>Goals</h3>
+        <p>To build modern, efficient, and well-designed software projects.</p>
+      </div>
+    </div>
+  </section>
+`,
+
+
+projects: `
+  <section class="projects" id="projects">
+    <h1 data-i18n="projects_title"></h1>
+    <div class="projects-grid" id="projectsGrid"></div>
+  </section>
+`,
+
 
 skills: `
-<section class="skills">
-  <h1>My Skills</h1>
+<section class="skills" id="skills">
+  <h1 data-i18n="skills_title"></h1>
 
-  <h2 class="skill-title">Programming Skills</h2>
+  <h2 class="skill-title" data-i18n="skills_prog_title"></h2>
   <div class="skills-grid">
-    
+
     <div class="skill-card">
       <span class="skill-icon">💻</span>
-      <h3>C# / .NET</h3>
-      <p>Object Oriented Programming, Windows Forms, OOP principles.</p>
+      <h3 data-i18n="skill_csharp_title"></h3>
+      <p data-i18n="skill_csharp_desc"></p>
     </div>
 
     <div class="skill-card">
       <span class="skill-icon">🌐</span>
-      <h3>Web Development</h3>
-      <p>HTML, CSS, JavaScript, Responsive Design.</p>
+      <h3 data-i18n="skill_web_title"></h3>
+      <p data-i18n="skill_web_desc"></p>
     </div>
 
     <div class="skill-card">
       <span class="skill-icon">🐧</span>
-      <h3>Linux & Shell</h3>
-      <p>Shell scripting, automation, system tasks.</p>
+      <h3 data-i18n="skill_linux_title"></h3>
+      <p data-i18n="skill_linux_desc"></p>
     </div>
 
   </div>
 
-  <h2 class="skill-title">Professional & Personal Skills</h2>
-  <div class="skills-grid">
+  <h2 class="skill-title" data-i18n="skills_prof_title"></h2>
 
+  <div class="skills-grid">
     <div class="skill-card">
       <span class="skill-icon">🧠</span>
-      <h3>Problem Solving</h3>
-      <p>Strong analytical thinking and structured problem-solving.</p>
+      <h3 data-i18n="skill_problem_title"></h3>
+      <p data-i18n="skill_problem_desc"></p>
     </div>
 
     <div class="skill-card">
       <span class="skill-icon">📊</span>
-      <h3>Information Systems</h3>
-      <p>System thinking, data awareness, process understanding.</p>
+      <h3 data-i18n="skill_info_title"></h3>
+      <p data-i18n="skill_info_desc"></p>
     </div>
 
     <div class="skill-card">
       <span class="skill-icon">🚀</span>
-      <h3>Motivation & Learning</h3>
-      <p>Curiosity, continuous learning, passion to improve.</p>
+      <h3 data-i18n="skill_learn_title"></h3>
+      <p data-i18n="skill_learn_desc"></p>
     </div>
-
   </div>
 </section>
 `,
 
-  contact: `
-  <section>
-    <h1>Contact Me</h1>
-    <form id="contactForm">
-      <input type="text" placeholder="Name" required />
-      <input type="email" placeholder="Email" required />
-      <textarea placeholder="Message" required></textarea>
-      <button type="submit">Send</button>
-    </form>
-    <p id="message"></p>
-  </section>
-  `
+
+contact: `
+<section id="contact">
+  <h1 data-i18n="contact_title"></h1>
+
+  <form id="contactForm">
+    <input type="text" placeholder="" data-i18n="contact_name" required />
+    <input type="email" placeholder="" data-i18n="contact_email" required />
+    <textarea placeholder="" data-i18n="contact_message" required></textarea>
+    <button type="submit" data-i18n="contact_send"></button>
+  </form>
+
+  <p id="message"></p>
+</section>
+`,
 };
 
 /* ================= LOAD PAGE ================= */
@@ -222,33 +318,84 @@ async function loadProjects() {
     const grid = document.getElementById("projectsGrid");
     grid.innerHTML = "";
 
-    projects.forEach(project => {
-      const card = document.createElement("div");
-      card.className = "card";
+   projects.forEach(project => {
+  const card = document.createElement("div");
+  card.className = "card project-card";
 
-      const techList = project.technologies
-        .map(t => `<span class="tech">${t}</span>`)
-        .join("");
+  const techList = project.technologies
+    .map(t => `<span class="tech">${t}</span>`)
+    .join("");
 
-      card.innerHTML = `
-        <h3>${project.title}</h3>
-        <p>${project.description}</p>
-        <div class="tech-list">${techList}</div>
-      `;
-      grid.appendChild(card);
-    });
+  card.innerHTML = `
+    <h3>${project.title}</h3>
+    <p>${project.description}</p>
+    <div class="tech-list">${techList}</div>
+  `;
+
+ card.addEventListener("click", () => {
+  document.getElementById("modalTitle").textContent = project.title;
+  document.getElementById("modalDesc").textContent = project.description;
+
+  const techBox = document.querySelector(".modal-tech");
+  techBox.innerHTML = project.technologies
+    .map(t => `<span>${t}</span>`)
+    .join("");
+
+  document.getElementById("projectModal").style.display = "flex";
+});
+
+  grid.appendChild(card);
+});
+
 
   } catch (err) {
     console.log("Projects load error:", err);
   }
 }
+const modal = document.getElementById("projectModal");
+const closeModal = document.getElementById("closeModal");
+
+closeModal.addEventListener("click", () => modal.style.display = "none");
+
+window.addEventListener("click", e => {
+  if (e.target === modal) modal.style.display = "none";
+});
 
 /* ================= CONTACT FORM ================= */
 document.addEventListener("submit", e => {
   if (e.target.id === "contactForm") {
     e.preventDefault();
-    document.getElementById("message").textContent =
-      "Your message has been sent successfully!";
+   document.getElementById("message").textContent =
+      translations[currentLang].contact_success;
+  }
+});
+
+document.addEventListener("submit", e => {
+  if (e.target.id === "contactForm") {
+    e.preventDefault();
+
+    const name = e.target.querySelector("input[type='text']");
+    const email = e.target.querySelector("input[type='email']");
+    const messageBox = e.target.querySelector("textarea");
+    const msg = document.getElementById("message");
+
+    if (!name.value.trim() || !email.value.trim() || !messageBox.value.trim()) {
+      msg.style.color = "red";
+      msg.textContent = currentLang === "en"
+        ? "Please fill all fields!"
+        : "Lütfen tüm alanları doldurun!";
+      return;
+    }
+
+    msg.style.color = "green";
+    msg.textContent = currentLang === "en"
+      ? "Your message has been sent successfully!"
+      : "Mesajınız başarıyla gönderildi!";
+
+    // Clear form
+    name.value = "";
+    email.value = "";
+    messageBox.value = "";
   }
 });
 
@@ -272,3 +419,16 @@ langBtn.addEventListener("click", () => {
   langBtn.textContent = currentLang === "en" ? "TR" : "EN";
   translatePage();
 });
+
+/* ===== Scroll Reveal ===== */
+function revealElements() {
+  const elements = document.querySelectorAll(".reveal");
+  elements.forEach(el => {
+    const rect = el.getBoundingClientRect();
+    if (rect.top < window.innerHeight - 80) {
+      el.classList.add("show");
+    }
+  });
+}
+
+window.addEventListener("scroll", revealElements);
