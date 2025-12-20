@@ -533,25 +533,6 @@ function navigateTo(page){
   loadPage(page);
 }
 
-const previewBtn = document.getElementById("openMobilePreview");
-const previewPopup = document.getElementById("mobilePreview");
-const previewClose = document.getElementById("closePreview");
-const previewFrame = document.getElementById("previewFrame");
-
-if(previewBtn){
-  previewBtn.addEventListener("click", () => {
-      previewFrame.src = "index.html?preview=true";
-      previewPopup.style.display = "flex";
-      document.body.style.overflow = "hidden";
-  });
-}
-
-previewClose.addEventListener("click", ()=>{
-  previewPopup.style.display = "none";
-  previewFrame.src = "";
-  document.body.style.overflow = "auto";
-});
-
 /* ===== Scroll Reveal ===== */
 function revealElements() {
   const elements = document.querySelectorAll(".reveal");
