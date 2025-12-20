@@ -31,7 +31,11 @@ body {
 /* ===== Header / Navbar ===== */
 header {
   background-color: var(--nav-color);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
 }
+
 
 /* Theme Toggle Button Styling */
 .theme-toggle {
@@ -120,6 +124,15 @@ body.dark .theme-toggle::after {
   width: 100%;
 }
 
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1;
+}
 
 /* ===== Main ===== */
 main {
@@ -166,6 +179,7 @@ body.dark .hero-image img{
     margin: auto;
   }
 }
+
 
 
 .hero.scrolled {
