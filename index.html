@@ -8,17 +8,6 @@
   <link rel="stylesheet" href="css/style.css">
 </head>
 
-<div id="projectModal" class="modal">
-  <div class="modal-content">
-    <span id="closeModal" class="close">&times;</span>
-
-    <h2 id="modalTitle"></h2>
-    <p id="modalDesc"></p>
-
-    <div class="modal-tech"></div>
-  </div>
-</div>
-
 <body>
 
   <!-- Header / Navbar -->
@@ -52,6 +41,21 @@
   <main id="content">
     <!-- JS will load content here -->
   </main>
+
+  <!-- Project Details Popup -->
+<div id="popup" class="popup">
+  <div class="popup-box">
+    <button id="closePopup" class="close-btn">&times;</button>
+
+    <h2 id="popupTitle"></h2>
+    <p id="popupDescription"></p>
+
+    <ul id="popupFeatures"></ul>
+
+    <div id="popupTech" class="tech-list"></div>
+  </div>
+</div>
+
 
   <!-- Footer -->
   <footer>

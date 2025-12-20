@@ -318,48 +318,73 @@ async function loadProjects() {
     const grid = document.getElementById("projectsGrid");
     grid.innerHTML = "";
 
-   projects.forEach(project => {
-  const card = document.createElement("div");
-  card.className = "card project-card";
+    projects.forEach(project => {
+      const card = document.createElement("div");
+      card.className = "card project-card";
 
-  const techList = project.technologies
-    .map(t => `<span class="tech">${t}</span>`)
-    .join("");
+      const techList = project.technologies
+        .map(t => `<span class="tech">${t}</span>`)
+        .join("");
 
-  card.innerHTML = `
-    <h3>${project.title}</h3>
-    <p>${project.description}</p>
-    <div class="tech-list">${techList}</div>
-  `;
+      card.innerHTML = `
+        <h3>${project.title}</h3>
+        <p>${project.description}</p>
+        <div class="tech-list">${techList}</div>
+      `;
 
- card.addEventListener("click", () => {
-  document.getElementById("modalTitle").textContent = project.title;
-  document.getElementById("modalDesc").textContent = project.description;
+      // افتح البوب أب مع تفاصيل هذا المشروع
+      card.addEventListener("click", () => {
+        openPopup(project);
+      });
 
-  const techBox = document.querySelector(".modal-tech");
-  techBox.innerHTML = project.technologies
-    .map(t => `<span>${t}</span>`)
-    .join("");
-
-  document.getElementById("projectModal").style.display = "flex";
-});
-
-  grid.appendChild(card);
-});
-
+      grid.appendChild(card);
+    });
 
   } catch (err) {
     console.log("Projects load error:", err);
   }
 }
-const modal = document.getElementById("projectModal");
-const closeModal = document.getElementById("closeModal");
 
-closeModal.addEventListener("click", () => modal.style.display = "none");
+function openPopup(project) {
+  const popup = document.getElementById("popup");
+  const popupTitle = document.getElementById("popupTitle");
+  const popupDesc = document.getElementById("popupDescription");
+  const popupFeatures = document.getElementById("popupFeatures");
+  const popupTech = document.getElementById("popupTech");
+
+  popupTitle.textContent = project.title;
+
+  popupDesc.textContent =
+    project.fullDescription || project.description;
+
+  popupFeatures.innerHTML = project.features
+    ? project.features.map(f => `<li>${f}</li>`).join("")
+    : "";
+
+  popupTech.innerHTML = project.technologies
+    .map(t => `<span class="tech">${t}</span>`)
+    .join("");
+
+  popup.classList.add("show");
+} 
+
+const popupElement = document.getElementById("popup");
+const closePopupBtn = document.getElementById("closePopup");
+
+if (closePopupBtn) {
+  closePopupBtn.addEventListener("click", () => {
+    popupElement.classList.remove("show");
+  });
+}
 
 window.addEventListener("click", e => {
-  if (e.target === modal) modal.style.display = "none";
+  if (e.target === popupElement) {
+    popupElement.classList.remove("show");
+  }
 });
+
+ 
+
 
 /* ================= CONTACT FORM ================= */
 document.addEventListener("submit", e => {
