@@ -171,7 +171,7 @@ const pages = {
       <div>
         <h1>
           <span data-i18n="home_title"></span>
-          <span> Hajar</span>
+          <span id="typingName"> Hajar</span>
         </h1>
 
         <p data-i18n="home_desc"></p>
@@ -330,6 +330,24 @@ function loadPage(page) {
 
   translatePage();
 
+  function typeEffect(text, elementId, speed = 140) {
+  const el = document.getElementById(elementId);
+  if (!el) return;
+
+  el.textContent = "";
+  let i = 0;
+
+  const typing = setInterval(() => {
+    el.textContent += text.charAt(i);
+    i++;
+    if (i === text.length) clearInterval(typing);
+  }, speed);
+}
+if (page === "home") {
+  typeEffect("Hajar Mohammed", "typingName");
+}
+
+
   if (page === "projects") {
     loadProjects();
   }
@@ -395,7 +413,6 @@ async function loadProjects() {
         <div class="tech-list">${techList}</div>
       `;
 
-      // افتح البوب أب مع تفاصيل هذا المشروع
       card.addEventListener("click", () => {
         openPopup(project);
       });
