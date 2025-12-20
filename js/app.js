@@ -399,26 +399,27 @@ async function loadProjects() {
     const grid = document.getElementById("projectsGrid");
     grid.innerHTML = "";
 
-    projects.forEach(project => {
-      const card = document.createElement("div");
-      card.className = "card project-card";
+   projects.forEach(project => {
+  const card = document.createElement("div");
+  card.className = "card project-card";
 
-      const techList = project.technologies
-        .map(t => `<span class="tech">${t}</span>`)
-        .join("");
+  const title = project.title[currentLang];
+  const desc = project.description[currentLang];
 
-      card.innerHTML = `
-        <h3>${project.title}</h3>
-        <p>${project.description}</p>
-        <div class="tech-list">${techList}</div>
-      `;
+  const techList = project.technologies
+    .map(t => `<span class="tech">${t}</span>`)
+    .join("");
 
-      card.addEventListener("click", () => {
-        openPopup(project);
-      });
+  card.innerHTML = `
+      <h3>${title}</h3>
+      <p>${desc}</p>
+      <div class="tech-list">${techList}</div>
+  `;
 
-      grid.appendChild(card);
-    });
+  card.addEventListener("click", () => openPopup(project));
+
+  grid.appendChild(card);
+});
 
   } catch (err) {
     console.log("Projects load error:", err);
@@ -432,10 +433,12 @@ function openPopup(project) {
   const popupFeatures = document.getElementById("popupFeatures");
   const popupTech = document.getElementById("popupTech");
 
-  popupTitle.textContent = project.title;
+  popupTitle.textContent = project.title[currentLang];
 
-  popupDesc.textContent =
-    project.fullDescription || project.description;
+popupDesc.textContent =
+  (project.fullDescription && project.fullDescription[currentLang])
+  || project.description[currentLang];
+
 
   popupFeatures.innerHTML = project.features
     ? project.features.map(f => `<li>${f}</li>`).join("")
@@ -525,6 +528,11 @@ langBtn.addEventListener("click", () => {
   localStorage.setItem("language", currentLang);
   langBtn.textContent = currentLang === "en" ? "TR" : "EN";
   translatePage();
+
+  // if currently on projects page → reload JSON in selected language
+  if (window.location.hash.includes("projects")) {
+    loadProjects();
+  }
 });
 
 function navigateTo(page){

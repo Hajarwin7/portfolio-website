@@ -1,8 +1,17 @@
 [
   {
-    "title": "Student Information System (SIS)",
-    "description": "A software system designed to manage student records, courses, grades, and academic data securely.",
-    "fullDescription": "A complete Student Information System designed to support universities in managing students, courses, grades, academic history, attendance, and staff information through a structured and secure platform.",
+    "title": {
+      "en": "Student Information System (SIS)",
+      "tr": "Öğrenci Bilgi Sistemi (SIS)"
+    },
+    "description": {
+      "en": "A software system designed to manage student records, courses, grades, and academic data securely.",
+      "tr": "Öğrenci kayıtlarını, dersleri, notları ve akademik verileri güvenli bir şekilde yönetmek için tasarlanmış bir yazılım sistemi."
+    },
+    "fullDescription": {
+      "en": "A complete Student Information System designed to support universities in managing students, courses, grades, academic history, attendance, and staff information through a structured and secure platform.",
+      "tr": "Üniversitelerin öğrencileri, dersleri, notları, akademik geçmişi, devamsızlık bilgileri ve personel verilerini güvenli ve düzenli bir platformda yönetmesini desteklemek için tasarlanmış kapsamlı bir Öğrenci Bilgi Sistemi."
+    },
     "features": [
       "Secure student record storage",
       "Course enrollment and grade tracking",
@@ -13,9 +22,18 @@
   },
 
   {
-    "title": "AI-Based Student Performance Analytics",
-    "description": "An AI-powered platform that analyzes student data and predicts academic performance.",
-    "fullDescription": "A smart platform that uses data analytics and artificial intelligence concepts to monitor and analyze student performance, identify weak areas, and provide insights to improve learning outcomes.",
+    "title": {
+      "en": "AI-Based Student Performance Analytics",
+      "tr": "Yapay Zeka Tabanlı Öğrenci Performans Analizi"
+    },
+    "description": {
+      "en": "An AI-powered platform that analyzes student data and predicts academic performance.",
+      "tr": "Öğrenci verilerini analiz eden ve akademik başarıyı tahmin eden yapay zeka destekli bir platform."
+    },
+    "fullDescription": {
+      "en": "A smart platform that uses data analytics and artificial intelligence concepts to monitor and analyze student performance, identify weak areas, and provide insights to improve learning outcomes.",
+      "tr": "Öğrenci performansını izlemek ve analiz etmek, zayıf alanları belirlemek ve öğrenme sonuçlarını geliştirmek için veri analitiği ve yapay zeka kavramlarını kullanan akıllı bir platform."
+    },
     "features": [
       "AI-powered performance prediction",
       "Visual analytics and reporting",
@@ -26,9 +44,18 @@
   },
 
   {
-    "title": "Castle Defense Game",
-    "description": "A tower-defense style game developed using C# with strong Object-Oriented Programming principles.",
-    "fullDescription": "A fun castle defense game built using C# focusing on core Object-Oriented Programming concepts such as inheritance, polymorphism, abstraction, and encapsulation while applying real game logic.",
+    "title": {
+      "en": "Castle Defense Game",
+      "tr": "Kale Savunma Oyunu"
+    },
+    "description": {
+      "en": "A tower-defense style game developed using C# with strong Object-Oriented Programming principles.",
+      "tr": "C# kullanılarak geliştirilen ve güçlü Nesne Yönelimli Programlama prensiplerine dayanan bir kule savunma oyunu."
+    },
+    "fullDescription": {
+      "en": "A fun castle defense game built using C# focusing on core Object-Oriented Programming concepts such as inheritance, polymorphism, abstraction, and encapsulation while applying real game logic.",
+      "tr": "Kalıtım, çok biçimlilik, soyutlama ve kapsülleme gibi temel Nesne Yönelimli Programlama kavramlarını uygulayan ve gerçek oyun mantığı içeren C# ile geliştirilmiş eğlenceli bir kale savunma oyunu."
+    },
     "features": [
       "Multiple tower types and upgrades",
       "Enemy wave system",
@@ -36,12 +63,22 @@
       "Game logic and scoring system"
     ],
     "technologies": ["C#", ".NET", "OOP", "Game Logic"]
+    
   },
 
   {
-    "title": "University Resource Planning System",
-    "description": "An ERP-style system concept for managing university resources efficiently.",
-    "fullDescription": "A conceptual ERP system designed for universities to manage rooms, schedules, academic workflows, staff organization, and overall institutional resources in a structured and integrated way.",
+    "title": {
+      "en": "University Resource Planning System",
+      "tr": "Üniversite Kaynak Planlama Sistemi"
+    },
+    "description": {
+      "en": "An ERP-style system concept for managing university resources efficiently.",
+      "tr": "Üniversite kaynaklarını verimli bir şekilde yönetmek için ERP tarzı bir sistem konsepti."
+    },
+    "fullDescription": {
+      "en": "A conceptual ERP system designed for universities to manage rooms, schedules, academic workflows, staff organization, and overall institutional resources in a structured and integrated way.",
+      "tr": "Üniversitelerin derslikleri, programları, akademik iş akışlarını, personel organizasyonunu ve kurumsal kaynaklarını düzenli ve entegre bir şekilde yönetmesini sağlamak için tasarlanmış bir ERP sistem konsepti."
+    },
     "features": [
       "Centralized university management",
       "Resource scheduling",
@@ -52,9 +89,18 @@
   },
 
   {
-    "title": "Personal Portfolio Application",
-    "description": "A modern single-page portfolio application showcasing academic and technical achievements.",
-    "fullDescription": "A Single Page Application designed to present projects, skills, biography, and achievements in a clean and professional design with language switching and dark/light theme support.",
+    "title": {
+      "en": "Personal Portfolio Application",
+      "tr": "Kişisel Portföy Uygulaması"
+    },
+    "description": {
+      "en": "A modern single-page portfolio application showcasing academic and technical achievements.",
+      "tr": "Akademik ve teknik başarıları sergileyen modern bir tek sayfa portföy uygulaması."
+    },
+    "fullDescription": {
+      "en": "A Single Page Application designed to present projects, skills, biography, and achievements in a clean and professional design with language switching and dark/light theme support.",
+      "tr": "Projeleri, yetenekleri, biyografiyi ve başarıları temiz ve profesyonel bir tasarım ile sunan; dil değiştirme ve karanlık/açık tema desteğine sahip bir Tek Sayfa Uygulaması."
+    },
     "features": [
       "Single Page Application (SPA)",
       "Language switching support",
@@ -65,9 +111,18 @@
   },
 
   {
-    "title": "Smart Healthcare Monitoring System",
-    "description": "A conceptual health monitoring platform for tracking patients’ health data digitally.",
-    "fullDescription": "A smart healthcare monitoring concept system that helps monitor patient vitals, detect risks early, support doctors with insights, and improve healthcare quality using digital solutions.",
+    "title": {
+      "en": "Smart Healthcare Monitoring System",
+      "tr": "Akıllı Sağlık Takip Sistemi"
+    },
+    "description": {
+      "en": "A conceptual health monitoring platform for tracking patients’ health data digitally.",
+      "tr": "Hastaların sağlık verilerini dijital olarak takip etmeyi amaçlayan kavramsal bir sağlık izleme platformu."
+    },
+    "fullDescription": {
+      "en": "A smart healthcare monitoring concept system that helps monitor patient vitals, detect risks early, support doctors with insights, and improve healthcare quality using digital solutions.",
+      "tr": "Hasta verilerini izlemeye, riskleri erken tespit etmeye, doktorları desteklemeye ve dijital çözümlerle sağlık hizmeti kalitesini artırmaya yardımcı olan akıllı bir sağlık izleme sistem konsepti."
+    },
     "features": [
       "Patient health data tracking",
       "Risk detection concept",
