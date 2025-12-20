@@ -7,6 +7,15 @@ const content = document.getElementById("content");
 
 /* ===== Navigation links ===== */
 const links = document.querySelectorAll(".nav-links a");
+function highlightNav(page){
+  links.forEach(link => {
+    if(link.dataset.page === page){
+      link.classList.add("active");
+    } else {
+      link.classList.remove("active");
+    }
+  });
+}
 
 /* ================= TRANSLATION SYSTEM ================= */
 let currentLang = localStorage.getItem("language") || "en";
@@ -26,12 +35,18 @@ const translations = {
     home_contact_btn: "Contact Me",
 
     about_title: "About Me",
-    about_p1:
-      "I am an Information Systems Engineering student at Sakarya University with a strong interest in web development and system design.",
-    about_p2:
-      "I enjoy learning new technologies, improving my problem-solving skills, and turning ideas into functional digital solutions.",
-    about_p3:
-      "I am highly motivated, detail-oriented, and always eager to explore modern tools and best practices in software development.",
+   about_p1: "I am passionate about building modern, user-centered web applications and system solutions that provide real value.",
+about_p2: "I enjoy exploring new technologies, improving my problem-solving skills, and continuously growing through practical projects.",
+about_p3: "With strong attention to detail and motivation to learn, I aim to create reliable, intuitive, and well-designed digital experiences.",
+
+      about_card_edu_title: "Education",
+about_card_edu_text: "Sakarya University — ISE student.",
+
+about_card_interest_title: "Interests",
+about_card_interest_text: "Web development, UI/UX, problem solving, and modern software tools.",
+
+about_card_goal_title: "Goals",
+about_card_goal_text: "Build professional, efficient, well-designed systems and real projects.",
 
           // ===== Projects =====
     projects_title: "My Projects",
@@ -84,12 +99,18 @@ const translations = {
     home_contact_btn: "İletişime Geç",
 
     about_title: "Hakkımda",
-    about_p1:
-      "Sakarya Üniversitesi Bilgi Sistemleri Mühendisliği öğrencisiyim ve web geliştirme ile sistem tasarımına ilgi duyuyorum.",
-    about_p2:
-      "Yeni teknolojiler öğrenmeyi, problem çözme becerilerimi geliştirmeyi ve fikirleri dijital çözümlere dönüştürmeyi seviyorum.",
-    about_p3:
-      "Motivasyonu yüksek, detaylara önem veren ve yazılım geliştirmede modern araçları keşfetmeye hevesliyim.",
+   about_p1: "Modern ve kullanıcı odaklı web uygulamaları ile sistem çözümleri geliştirmeye tutkulu biriyim ve ürettiğim projelerle gerçek değer oluşturmayı önemsiyorum.",
+about_p2: "Yeni teknolojiler keşfetmeyi, problem çözme becerilerimi geliştirmeyi ve pratik projelerle kendimi sürekli geliştirmeyi seviyorum.",
+about_p3: "Detaylara önem veren ve öğrenmeye istekli biri olarak; güvenilir, sezgisel ve iyi tasarlanmış dijital deneyimler üretmeyi hedefliyorum.",
+
+      about_card_edu_title: "Eğitim",
+about_card_edu_text: "Sakarya Üniversitesi — Bilgi Sistemleri Mühendisliği öğrencisi.",
+
+about_card_interest_title: "İlgi Alanları",
+about_card_interest_text: "Web geliştirme, UI/UX, problem çözme ve modern yazılım araçları.",
+
+about_card_goal_title: "Hedefler",
+about_card_goal_text: "Profesyonel, verimli ve iyi tasarlanmış yazılım projeleri geliştirmek.",
 
           // ===== Projects =====
     projects_title: "Projelerim",
@@ -140,49 +161,69 @@ function translatePage() {
 const pages = {
  home: `
   <section class="hero" id="home">
-    <h1>
-      <span data-i18n="home_title"></span>
-      <span> Hajar</span>
-    </h1>
 
-    <p data-i18n="home_desc"></p>
+    <div class="hero-content">
+      <div>
+        <h1>
+          <span data-i18n="home_title"></span>
+          <span> Hajar</span>
+        </h1>
 
-    <button onclick="location.hash='projects'" data-i18n="home_projects_btn"></button>
+        <p data-i18n="home_desc"></p>
 
-    <button class="button-pink" onclick="location.hash='contact'"
-      data-i18n="home_contact_btn"></button>
+        <button onclick="navigateTo('projects')" data-i18n="home_projects_btn"></button>
+
+<button class="button-pink"
+        onclick="navigateTo('contact')"
+        data-i18n="home_contact_btn"></button>
+ </div>
+
+      <div class="hero-image">
+        <img src="assest/images/cosmos.png" alt="Cosmos Flower">
+      </div>
+    </div>
+
   </section>
 `,
 
 
-  about: `
-  <section class="about" id="about">
-    <h1 data-i18n="about_title"></h1>
 
-    <div class="about-main">
-      <p data-i18n="about_p1"></p>
-      <p data-i18n="about_p2"></p>
-      <p data-i18n="about_p3"></p>
+ about: `
+<section class="about" id="about">
+  
+  <h1 data-i18n="about_title"></h1>
+
+  <div class="about-intro">
+    <p data-i18n="about_p1"></p>
+    <p data-i18n="about_p2"></p>
+    <p data-i18n="about_p3"></p>
+  </div>
+
+  <div class="about-cards">
+    
+    <div class="about-box">
+      <span class="about-icon">🎓</span>
+      <h3 data-i18n="about_card_edu_title"></h3>
+      <p data-i18n="about_card_edu_text"></p>
     </div>
 
-    <div class="about-grid">
-      <div class="about-card">
-        <h3>Education</h3>
-        <p>Sakarya University – Information Systems Engineering student.</p>
-      </div>
-
-      <div class="about-card">
-        <h3>Interests</h3>
-        <p>Web development, user-friendly interfaces, and problem solving.</p>
-      </div>
-
-      <div class="about-card">
-        <h3>Goals</h3>
-        <p>To build modern, efficient, and well-designed software projects.</p>
-      </div>
+    <div class="about-box">
+      <span class="about-icon">💡</span>
+      <h3 data-i18n="about_card_interest_title"></h3>
+      <p data-i18n="about_card_interest_text"></p>
     </div>
-  </section>
+
+    <div class="about-box">
+      <span class="about-icon">🚀</span>
+      <h3 data-i18n="about_card_goal_title"></h3>
+      <p data-i18n="about_card_goal_text"></p>
+    </div>
+
+  </div>
+
+</section>
 `,
+
 
 
 projects: `
@@ -246,23 +287,39 @@ skills: `
 
 
 contact: `
-<section id="contact">
+<section class="contact-sec" id="contact">
+
   <h1 data-i18n="contact_title"></h1>
 
-  <form id="contactForm">
-    <input type="text" placeholder="" data-i18n="contact_name" required />
-    <input type="email" placeholder="" data-i18n="contact_email" required />
-    <textarea placeholder="" data-i18n="contact_message" required></textarea>
-    <button type="submit" data-i18n="contact_send"></button>
-  </form>
+  <div class="contact-card">
 
-  <p id="message"></p>
+  <form id="contactForm">
+
+  <div class="contact-row">
+    <input id="name" type="text" placeholder="Your Name" required>
+
+    <input id="email" type="email" placeholder="Your Email" required>
+  </div>
+
+  <textarea id="messageBox" rows="5" placeholder="Write your message here..." required></textarea>
+
+  <button type="submit" class="contact-btn">
+    Send
+  </button>
+
+</form>
+
+<p id="message"></p>
+
+  </div>
+
 </section>
 `,
 };
 
 /* ================= LOAD PAGE ================= */
 function loadPage(page) {
+  highlightNav(page);
   const html = pages[page] || pages.home;
   content.innerHTML = html;
 
@@ -399,28 +456,30 @@ document.addEventListener("submit", e => {
   if (e.target.id === "contactForm") {
     e.preventDefault();
 
-    const name = e.target.querySelector("input[type='text']");
-    const email = e.target.querySelector("input[type='email']");
-    const messageBox = e.target.querySelector("textarea");
+    const name = document.getElementById("name").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const messageBox = document.getElementById("messageBox").value.trim();
     const msg = document.getElementById("message");
 
-    if (!name.value.trim() || !email.value.trim() || !messageBox.value.trim()) {
+    if (!name || !email || !messageBox) {
       msg.style.color = "red";
-      msg.textContent = currentLang === "en"
-        ? "Please fill all fields!"
-        : "Lütfen tüm alanları doldurun!";
+      msg.textContent =
+        currentLang === "en"
+          ? "Please fill in all fields!"
+          : "Lütfen tüm alanları doldurun!";
       return;
     }
 
     msg.style.color = "green";
-    msg.textContent = currentLang === "en"
-      ? "Your message has been sent successfully!"
-      : "Mesajınız başarıyla gönderildi!";
+    msg.textContent =
+      currentLang === "en"
+        ? "Your message has been sent successfully!"
+        : "Mesajınız başarıyla gönderildi!";
 
-    // Clear form
-    name.value = "";
-    email.value = "";
-    messageBox.value = "";
+    
+    document.getElementById("name").value = "";
+    document.getElementById("email").value = "";
+    document.getElementById("messageBox").value = "";
   }
 });
 
@@ -444,6 +503,12 @@ langBtn.addEventListener("click", () => {
   langBtn.textContent = currentLang === "en" ? "TR" : "EN";
   translatePage();
 });
+
+function navigateTo(page){
+  window.location.hash = page;
+  highlightNav(page);
+  loadPage(page);
+}
 
 /* ===== Scroll Reveal ===== */
 function revealElements() {
