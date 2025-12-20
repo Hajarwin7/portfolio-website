@@ -16,6 +16,11 @@ function highlightNav(page){
     }
   });
 }
+links.forEach(link => {
+  link.addEventListener("click", () => {
+    navLinks.classList.remove("show");
+  });
+});
 
 /* ================= TRANSLATION SYSTEM ================= */
 let currentLang = localStorage.getItem("language") || "en";
@@ -365,6 +370,7 @@ const navLinks = document.getElementById("navLinks");
 hamburger.addEventListener("click", () => {
   navLinks.classList.toggle("show");
 });
+
 
 /* ================= PROJECTS JSON ================= */
 async function loadProjects() {
