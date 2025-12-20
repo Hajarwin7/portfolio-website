@@ -32,6 +32,40 @@ header {
   background-color: var(--nav-color);
 }
 
+/* Theme Toggle Button Styling */
+.theme-toggle {
+  width: 70px;
+  height: 34px;
+  border-radius: 40px;
+  border: 2px solid var(--mint);
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 7px;
+  font-size: 18px;
+  cursor: pointer;
+  position: relative;
+}
+
+.theme-toggle::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 26px;
+  height: 26px;
+  background: var(--mint);
+  border-radius: 50%;
+  transition: transform .35s ease;
+}
+
+/* Dark mode الحركة */
+body.dark .theme-toggle::after {
+  transform: translateX(32px);
+}
+
+
 .navbar {
   display: flex;
   justify-content: space-between;
@@ -191,6 +225,57 @@ footer {
   }
 }
 
+.skills {
+  padding: 60px 20px;
+}
+
+.skills h1 {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.skill-title {
+  margin: 25px 0 10px;
+  color: var(--teal-dark);
+}
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 25px;
+  max-width: 1100px;
+  margin: auto;
+}
+
+.skill-card {
+   background-color: var(--card-bg, white);
+  color: var(--text-color);
+  padding: 25px;
+  border-radius: 16px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.skill-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 16px 35px rgba(0,0,0,0.12);
+}
+
+.skill-card h3 {
+  margin-bottom: 8px;
+  color: var(--teal-dark);
+}
+
+.skill-card p {
+  font-size: 0.95rem;
+}
+
+.skill-icon {
+  font-size: 30px;
+  display: inline-block;
+  margin-bottom: 10px;
+}
+
 /* ===== Projects Section ===== */
 .projects {
   padding: 60px 20px;
@@ -212,7 +297,9 @@ footer {
 
 /* ===== Project Card ===== */
 .card {
-  background-color: white;
+  background-color: var(--card-bg, white);
+  color: var(--text-color);
+
   padding: 25px;
   border-radius: 16px;
   box-shadow: 0 8px 20px rgba(0,0,0,0.06);
@@ -247,65 +334,15 @@ footer {
   font-size: 0.8rem;
 }
 
-
-/* ================================
-   Light / Dark Mode
-================================ */
-
-/* Dark variables */
 body.dark {
-  --bg-color: #020617;
-  --text-color: #e5e7eb;
-  --nav-color: #020617;
-  --sky: #020617;
-  --card-bg: #020617;
-  --mint: #5eead4;
-}
+  --bg-color: #0b1220;
+  --text-color: #eaf3fff7;
+  --nav-color: #060b18;
+  --sky: #0f172a;
+  --card-bg: #172645;
 
-/* Smooth transition */
-body,
-.hero,
-main,
-.card,
-.projects,
-footer {
-  transition: background-color 0.3s ease, color 0.3s ease;
-}
-
-/* ===== Theme Toggle Button ===== */
-.theme-toggle {
-  position: relative;
-  width: 64px;
-  height: 30px;
-  background-color: white;
-  border: 2px solid var(--teal-dark);
-  border-radius: 20px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 6px;
-  cursor: pointer;
-}
-
-.theme-toggle .icon {
-  font-size: 14px;
-  z-index: 2;
-}
-
-.toggle-circle {
-  position: absolute;
-  top: 3px;
-  left: 3px;
-  width: 22px;
-  height: 22px;
-  background-color: var(--teal-dark);
-  border-radius: 50%;
-  transition: transform 0.3s ease;
-  z-index: 1;
-}
-
-body.dark .toggle-circle {
-  transform: translateX(32px);
+  --mint: #5eead5e2;
+  --teal-dark: #5eead5ce;
 }
 
 
