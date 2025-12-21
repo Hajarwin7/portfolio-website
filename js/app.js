@@ -397,9 +397,9 @@ hamburger.addEventListener("click", () => {
 
 /* ================= HASH CHANGE ================= */
 window.addEventListener("hashchange", () => {
+  console.log("Hash changed:", window.location.hash);
   const page = window.location.hash.replace("#", "") || "home";
   loadPage(page);
-  highlightNav(page);
 });
 
 
