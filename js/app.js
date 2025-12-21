@@ -567,6 +567,7 @@ window.addEventListener("scroll", revealElements);
 /* ================= HASH CHANGE ================= */
 window.addEventListener("hashchange", () => {
   const page = window.location.hash.replace("#", "") || "home";
+  highlightNav(page);
   loadPage(page);
 });
 
