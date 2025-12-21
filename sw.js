@@ -1,28 +1,27 @@
-const CACHE_NAME = "portfolio-cache-v3";
+const CACHE_NAME = "portfolio-v6";
 
 const APP_SHELL = [
-  "/",
-  "/index.html",
-  "/css/style.css",
-  "/projects.json",
-  "/assest/images/cosmos.png",
-  "/assest/images/gmail.png",
-  "/assest/images/instagram.png",
-  "/assest/images/github.png",
-  "/assest/images/linkedin.png",
+  "./",
+  "./index.html",
+  "./css/style.css",
+  "./projects.json",
+  "./js/app.js",
+  "./assest/images/cosmos.png",
+  "./assest/images/gmail.png",
+  "./assest/images/instagram.png",
+  "./assest/images/github.png",
+  "./assest/images/linkedin.png",
 ];
 
 // Install
-self.addEventListener("install", event => {
-  event.waitUntil(
-    caches.open(CACHE_NAME).then(cache => cache.addAll(APP_SHELL))
-  );
+self.addEventListener("install", e => {
+  e.waitUntil(caches.open(CACHE_NAME).then(c => c.addAll(APP_SHELL)));
   self.skipWaiting();
 });
 
 // Activate
-self.addEventListener("activate", event => {
-  event.waitUntil(
+self.addEventListener("activate", e => {
+  e.waitUntil(
     caches.keys().then(keys =>
       Promise.all(keys.map(k => k !== CACHE_NAME && caches.delete(k)))
     )
@@ -32,23 +31,37 @@ self.addEventListener("activate", event => {
 
 // Fetch
 self.addEventListener("fetch", event => {
-  const url = new URL(event.request.url);
-
-  if (
-    url.pathname.endsWith("index.html") ||
-    url.pathname.endsWith("app.js") ||
-    url.hash.startsWith("#")
-  ) {
+  // Navigation requests (SPA)
+  if (event.request.mode === "navigate") {
     event.respondWith(
-      fetch(event.request).catch(() => caches.match("/index.html"))
+      fetch(event.request).catch(() => caches.match("./index.html"))
     );
     return;
   }
 
+  // Network first for core SPA files
+  if (
+    event.request.url.endsWith("index.html") ||
+    event.request.url.endsWith("app.js")
+  ) {
+    event.respondWith(
+      fetch(event.request)
+        .then(res => {
+          return caches.open(CACHE_NAME).then(cache => {
+            cache.put(event.request, res.clone());
+            return res;
+          });
+        })
+        .catch(() => caches.match(event.request))
+    );
+    return;
+  }
+
+  // Cache first for others
   event.respondWith(
-    caches.match(event.request).then(cached => {
+    caches.match(event.request).then(res => {
       return (
-        cached ||
+        res ||
         fetch(event.request).then(response => {
           return caches.open(CACHE_NAME).then(cache => {
             cache.put(event.request, response.clone());
