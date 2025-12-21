@@ -1,4 +1,4 @@
-# 🌐 Personal Portfolio – SPA (Single Page Application)
+# 🌐 Personal Portfolio – SPA
 
 Modern, fast and responsive personal portfolio website developed as a **Single Page Application (SPA)**.  
 All pages are dynamically loaded using JavaScript without page refresh and fully responsive with light/dark mode, language support and animations.
@@ -15,7 +15,7 @@ Live Demo:
   - URL hash routing ( #home , #about , #projects … )
 
 - 🌍 **Multilingual Support**
-  - English 🇬🇧 / Turkish 🇹🇷
+  - English / Turkish
   - Language saved in `localStorage`
 
 - 🌗 **Theme System**
@@ -65,7 +65,7 @@ Live Demo:
 ## 🔗 Routing System
 
 The website supports client-side routing:
-#home
+- #home
 #about
 #skills
 #projects
@@ -73,7 +73,7 @@ The website supports client-side routing:
 
 ---
 
-## 📌 Bonus Requirements Covered (Extra Points)
+## 📌 Bonus Requirements Covered
 
 ✔ SPA Navigation  
 ✔ Dynamic Page Loading  
@@ -93,9 +93,10 @@ The website supports client-side routing:
 
 ## 👩‍💻 Developer
 
-**Hagar Mohammed Qaid Algabri**  
-Sakarya University  
-Information Systems Engineering
+**Hagar Mohammed Qaid Algabri**
+- Student ID: **B241200553**
+- Sakarya University  
+- Information Systems Engineering
 
 ---
 
@@ -108,7 +109,3 @@ Information Systems Engineering
 ---
 
 Thank you for visiting my portfolio.
-
-
-## 📁 Project Structure
-
