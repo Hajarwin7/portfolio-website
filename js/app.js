@@ -564,6 +564,12 @@ function revealElements() {
 
 window.addEventListener("scroll", revealElements);
 
+/* ================= HASH CHANGE ================= */
+window.addEventListener("hashchange", () => {
+  const page = window.location.hash.replace("#", "") || "home";
+  loadPage(page);
+});
+
 /* ================= SERVICE WORKER (sw.js) ================= */
 if ("serviceWorker" in navigator) {
   navigator.serviceWorker
