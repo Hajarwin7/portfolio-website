@@ -175,6 +175,11 @@ body.dark .hero-image img{
     text-align: center;
   }
 
+  .lang-toggle {
+    padding: 7px 8px;
+    font-size: 11px;
+  }
+
   .hero-image img{
     margin: auto;
   }
