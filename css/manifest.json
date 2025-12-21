@@ -1,0 +1,17 @@
+
+{
+  "name": "Hajar Portfolio",
+  "short_name": "Hajar",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#0f172a",
+  "description": "Personal Portfolio SPA | Dark/Light Theme | JSON & Fetch | Projects Popup",
+  "icons": [
+    {
+      "src": "assest/images/cosmos.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

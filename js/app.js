@@ -99,7 +99,7 @@ about_card_goal_text: "Build professional, efficient, well-designed systems and 
 
     home_title: "Merhaba, Ben",
     home_desc:
-      "Sakarya Üniversitesi Bilgi Sistemleri Mühendisliği öğrencisiyim. Modern ve kullanıcı dostu yazılım çözümleri geliştirmeye ilgi duyuyorum.",
+      "Sakarya Üniversitesi Bilişim Sistemleri Mühendisliği öğrencisiyim. Modern ve kullanıcı dostu yazılım çözümleri geliştirmeye ilgi duyuyorum.",
     home_projects_btn: "Projeleri Gör",
     home_contact_btn: "İletişime Geç",
 
@@ -109,7 +109,7 @@ about_p2: "Yeni teknolojiler keşfetmeyi, problem çözme becerilerimi geliştir
 about_p3: "Detaylara önem veren ve öğrenmeye istekli biri olarak; güvenilir, sezgisel ve iyi tasarlanmış dijital deneyimler üretmeyi hedefliyorum.",
 
       about_card_edu_title: "Eğitim",
-about_card_edu_text: "Sakarya Üniversitesi — Bilgi Sistemleri Mühendisliği öğrencisi.",
+about_card_edu_text: "Sakarya Üniversitesi — Bilişim Sistemleri Mühendisliği öğrencisi.",
 
 about_card_interest_title: "İlgi Alanları",
 about_card_interest_text: "Web geliştirme, UI/UX, problem çözme ve modern yazılım araçları.",
@@ -296,7 +296,7 @@ contact: `
 
   <h1 data-i18n="contact_title"></h1>
 
-  <div class="contact-card">
+  <div class="contact-card reveal">
 
   <form id="contactForm">
 
@@ -563,3 +563,11 @@ function revealElements() {
 }
 
 window.addEventListener("scroll", revealElements);
+
+/* ================= SERVICE WORKER (sw.js) ================= */
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker
+    .register("sw.js")
+    .then(() => console.log("Service Worker Registered"))
+    .catch(err => console.log("SW Error:", err));
+}

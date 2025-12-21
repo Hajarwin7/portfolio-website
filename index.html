@@ -3,86 +3,98 @@
 <head>
   <meta charset="UTF-8">
   <title>My Portfolio</title>
+
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
   <link rel="stylesheet" href="css/style.css">
+
+  <link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0f172a">
+
 </head>
-
-<div id="popup" class="popup-overlay">
-  <div class="popup-box">
-    <span id="closePopup" class="popup-close">&times;</span>
-
-    <h2 id="popupTitle"></h2>
-    <p id="popupDescription"></p>
-
-    <ul id="popupFeatures"></ul>
-
-    <div id="popupTech" class="tech-list"></div>
-  </div>
-</div>
-
 
 <body>
 
-  <!-- Header / Navbar -->
+  <!-- Popup -->
+  <div id="popup" class="popup-overlay">
+    <div class="popup-box">
+      <span id="closePopup" class="popup-close">&times;</span>
+
+      <h2 id="popupTitle"></h2>
+      <p id="popupDescription"></p>
+
+      <ul id="popupFeatures"></ul>
+
+      <div id="popupTech" class="tech-list"></div>
+    </div>
+  </div>
+
+
+  <!-- Navbar -->
   <header>
     <nav class="navbar">
       <div class="logo">MyPortfolio</div>
 
-     <div class="theme-toggle" id="themeToggle">
-  <span class="icon sun">☀️</span>
-  <span class="toggle-circle"></span>
-  <span class="icon moon">🌙</span>
-</div>
+      <div class="theme-toggle" id="themeToggle">
+        <span class="icon sun">☀️</span>
+        <span class="toggle-circle"></span>
+        <span class="icon moon">🌙</span>
+      </div>
 
       <button class="lang-toggle" id="langBtn">TR</button>
 
-      <button class="hamburger" id="hamburger">
+      <button class="hamburger" id="hamburger" aria-label="Open navigation menu">
         ☰
       </button>
      
- <ul class="nav-links" id="navLinks">
-  <li><a class="nav-link" href="#home" data-page="home" data-i18n="nav_home"></a></li>
-  <li><a class="nav-link" href="#about" data-page="about" data-i18n="nav_about"></a></li>
-  <li><a class="nav-link" href="#skills" data-page="skills" data-i18n="nav_skills"></a></li>
-  <li><a class="nav-link" href="#projects" data-page="projects" data-i18n="nav_projects"></a></li>
-  <li><a class="nav-link" href="#contact" data-page="contact" data-i18n="nav_contact"></a></li>
-</ul>
+      <ul class="nav-links" id="navLinks">
+        <li><a class="nav-link" href="#home" data-page="home" data-i18n="nav_home"></a></li>
+        <li><a class="nav-link" href="#about" data-page="about" data-i18n="nav_about"></a></li>
+        <li><a class="nav-link" href="#skills" data-page="skills" data-i18n="nav_skills"></a></li>
+        <li><a class="nav-link" href="#projects" data-page="projects" data-i18n="nav_projects"></a></li>
+        <li><a class="nav-link" href="#contact" data-page="contact" data-i18n="nav_contact"></a></li>
+      </ul>
 
     </nav>
   </header>
 
+
   <!-- Main content (SPA) -->
   <main id="content">
-    <!-- JS will load content here -->
+    <!-- JS loads pages here -->
   </main>
   
+
   <!-- Footer -->
- <footer class="footer">
-  <div class="footer-left">
-    © 2025 Portfolio | by Hajar | B241200553
-  </div>
+  <footer class="footer">
 
-  <div class="footer-right">
-    <a href="mailto:hajarwin7@gmail.com" target="_blank">
-      <img src="assest/images/gmail.png" alt="gmail">
-    </a>
+    <div class="footer-left">
+      © 2025 Portfolio | by Hajar | B241200553
+    </div>
 
-    <a href="https://www.instagram.com" target="_blank">
-      <img src="assest/images/instagram.png" alt="instagram">
-    </a>
+    <div class="footer-right">
 
-    <a href="https://github.com" target="_blank">
-      <img src="assest/images/github.png" alt="github">
-    </a>
+      <a href="mailto:hajarwin7@gmail.com" target="_blank">
+        <img src="assest/images/gmail.png" alt="gmail">
+      </a>
 
-    <a href="https://linkedin.com" target="_blank">
-      <img src="assest/images/linkedin.png" alt="linkedin">
-    </a>
-  </div>
-</footer>
+      <a href="https://www.instagram.com" target="_blank">
+        <img src="assest/images/instagram.png" alt="instagram">
+      </a>
+
+      <a href="https://github.com" target="_blank">
+        <img src="assest/images/github.png" alt="github">
+      </a>
+
+      <a href="https://linkedin.com" target="_blank">
+        <img src="assest/images/linkedin.png" alt="linkedin">
+      </a>
+
+    </div>
+
+  </footer>
 
 
-  <script src="js/app.js"></script>
+  <script src="js/app.js" defer></script>
 </body>
 </html>
