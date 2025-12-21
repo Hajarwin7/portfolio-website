@@ -194,7 +194,7 @@ const pages = {
 
 
  about: `
-<section class="about" id="about">
+<section class="about reveal" id="about">
   
   <h1 data-i18n="about_title"></h1>
 
@@ -206,19 +206,19 @@ const pages = {
 
   <div class="about-cards">
     
-    <div class="about-box">
+    <div class="about-box reveal">
       <span class="about-icon">🎓</span>
       <h3 data-i18n="about_card_edu_title"></h3>
       <p data-i18n="about_card_edu_text"></p>
     </div>
 
-    <div class="about-box">
+    <div class="about-box reveal">
       <span class="about-icon">💡</span>
       <h3 data-i18n="about_card_interest_title"></h3>
       <p data-i18n="about_card_interest_text"></p>
     </div>
 
-    <div class="about-box">
+    <div class="about-box reveal">
       <span class="about-icon">🚀</span>
       <h3 data-i18n="about_card_goal_title"></h3>
       <p data-i18n="about_card_goal_text"></p>
@@ -243,22 +243,22 @@ skills: `
 <section class="skills" id="skills">
   <h1 data-i18n="skills_title"></h1>
 
-  <h2 class="skill-title" data-i18n="skills_prog_title"></h2>
+  <h2 class="skill-title reveal" data-i18n="skills_prog_title"></h2>
   <div class="skills-grid">
 
-    <div class="skill-card">
+    <div class="skill-card reveal">
       <span class="skill-icon">💻</span>
       <h3 data-i18n="skill_csharp_title"></h3>
       <p data-i18n="skill_csharp_desc"></p>
     </div>
 
-    <div class="skill-card">
+    <div class="skill-card reveal">
       <span class="skill-icon">🌐</span>
       <h3 data-i18n="skill_web_title"></h3>
       <p data-i18n="skill_web_desc"></p>
     </div>
 
-    <div class="skill-card">
+    <div class="skill-card reveal">
       <span class="skill-icon">🐧</span>
       <h3 data-i18n="skill_linux_title"></h3>
       <p data-i18n="skill_linux_desc"></p>
@@ -266,22 +266,22 @@ skills: `
 
   </div>
 
-  <h2 class="skill-title" data-i18n="skills_prof_title"></h2>
+  <h2 class="skill-title reveal" data-i18n="skills_prof_title"></h2>
 
   <div class="skills-grid">
-    <div class="skill-card">
+    <div class="skill-card reveal">
       <span class="skill-icon">🧠</span>
       <h3 data-i18n="skill_problem_title"></h3>
       <p data-i18n="skill_problem_desc"></p>
     </div>
 
-    <div class="skill-card">
+    <div class="skill-card reveal">
       <span class="skill-icon">📊</span>
       <h3 data-i18n="skill_info_title"></h3>
       <p data-i18n="skill_info_desc"></p>
     </div>
 
-    <div class="skill-card">
+    <div class="skill-card reveal">
       <span class="skill-icon">🚀</span>
       <h3 data-i18n="skill_learn_title"></h3>
       <p data-i18n="skill_learn_desc"></p>
@@ -329,6 +329,12 @@ function loadPage(page) {
   content.innerHTML = html;
 
   translatePage();
+
+  setTimeout(() => {
+  document.querySelectorAll(".reveal").forEach(el => el.classList.remove("show"));
+  revealElements();
+}, 200);
+
 
   function typeEffect(text, elementId, speed = 170) {
   const el = document.getElementById(elementId);
@@ -410,11 +416,15 @@ async function loadProjects() {
     .map(t => `<span class="tech">${t}</span>`)
     .join("");
 
-  card.innerHTML = `
+ card.innerHTML = `
+  <div class="project-content">
       <h3>${title}</h3>
       <p>${desc}</p>
       <div class="tech-list">${techList}</div>
-  `;
+  </div>
+
+  <div class="card-arrow">➜</div>
+`;
 
   card.addEventListener("click", () => openPopup(project));
 

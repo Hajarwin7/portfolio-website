@@ -467,6 +467,26 @@ body.dark .footer-left {
   cursor: pointer;
 }
 
+.project-card {
+  position: relative;
+}
+
+.card-arrow {
+  position: absolute;
+  bottom: 12px;
+  right: 20px;
+  font-size: 24px;
+  color: #1f7a73;
+  opacity: 0.7;
+  transition: transform .3s ease, opacity .3s ease;
+}
+
+.project-card:hover .card-arrow {
+  transform: translateX(5px);
+  opacity: 1;
+}
+
+
 
 /* ===== Popup Overlay ===== */
 #popup {
@@ -513,7 +533,7 @@ body.dark .footer-left {
 
 /* ===== Tech Badges ===== */
 #popupTech span {
-  background: var(--mint);
+  background: var(--sky);
   padding: 6px 12px;
   border-radius: 20px;
   margin-right: 5px;
@@ -711,6 +731,15 @@ body.dark .contact-card textarea {
   opacity: 1;
   transform: translateY(0);
 }
+
+.reveal {
+  transition-delay: .1s;
+}
+
+.reveal:nth-child(2) { transition-delay: .2s; }
+.reveal:nth-child(3) { transition-delay: .3s; }
+.reveal:nth-child(4) { transition-delay: .4s; }
+
 
 
 
